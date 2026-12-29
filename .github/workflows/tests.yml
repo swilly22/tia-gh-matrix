@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     paths-ignore: ['docs/**']   # scratch: path-filtered pushes
-  schedule:
-    - cron: '*/10 * * * *'      # scratch: scheduled run (removed after the test)
   pull_request:
   workflow_dispatch:
   merge_group:
