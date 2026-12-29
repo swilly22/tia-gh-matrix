@@ -6,7 +6,7 @@ def square(x):
 
 
 def rect(w, h):
-    return mul(w, h)
+    return mul(h, w)
 
 
 def cube(x):
