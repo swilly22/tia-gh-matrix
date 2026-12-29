@@ -1,5 +1,5 @@
 def shout(s):
-    return s.upper() + "!"
+    return s.upper() + "!!"
 
 
 def whisper(s):
