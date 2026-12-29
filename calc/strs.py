@@ -4,3 +4,7 @@ def shout(s):
 
 def whisper(s):
     return s.lower() + "..."
+
+
+def title(s):
+    return s.title()
