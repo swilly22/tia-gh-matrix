@@ -7,3 +7,8 @@ def test_shout():
 
 def test_whisper():
     assert whisper("HI") == "hi..."
+
+
+def test_title():
+    from calc.strs import title
+    assert title("ab cd") == "Ab Cd"
