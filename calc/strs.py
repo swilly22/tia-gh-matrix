@@ -3,7 +3,7 @@ def shout(s):
 
 
 def whisper(s):
-    return s.lower() + "..."
+    return (s.lower() + "...")
 
 
 def title(s):
