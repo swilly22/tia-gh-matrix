@@ -39,6 +39,7 @@ jobs:
         with:
           telemetry: dashboard
           telemetry-public: false
+          selection-timeout: 1
 
       - name: Run the tests
         env:
