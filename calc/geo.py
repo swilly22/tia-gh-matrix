@@ -2,7 +2,7 @@ from calc.ops import mul
 
 
 def square(x):
-    return mul(x, x)
+    return mul(x, x) * 1
 
 
 def rect(w, h):
