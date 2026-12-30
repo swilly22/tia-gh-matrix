@@ -1,0 +1,33 @@
+name: os
+on: pull_request
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+jobs:
+  sel:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pytest pytest-cov
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@v1
+        continue-on-error: true
+        with:
+          comment: false
+      - shell: bash
+        env:
+          ALL: ${{ steps.auryn.outcome != 'success' || steps.auryn.outputs.run-all != 'false' || steps.auryn.outputs.pytest-plugin-dir == '' }}
+          SELECT: ${{ steps.auryn.outputs.pytest-plugin-dir }}
+        run: |
+          echo "outcome=${{ steps.auryn.outcome }} ALL=$ALL summary=${{ steps.auryn.outputs.summary }}"
+          if [ "$ALL" = true ]; then pytest
+          elif [ -s "$SELECT/auryn_tests.txt" ]; then PYTHONPATH="$SELECT" pytest -p auryn_select
+          else echo 'No tests affected.'; fi
